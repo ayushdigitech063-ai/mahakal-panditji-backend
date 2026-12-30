@@ -14,6 +14,7 @@ export interface IHotel extends Document {
   name: string;
   slug: string;
   propertyType: 'Hotel' | 'Dharmashala';
+  starCategory?: '3 Star' | '4 Star' | '5 Star' | '';
   coverImage: string;
   galleryImages: string[];
   location: string;
@@ -43,6 +44,7 @@ const HotelSchema = new Schema<IHotel>(
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     propertyType: { type: String, enum: ['Hotel', 'Dharmashala'], default: 'Hotel' },
+    starCategory: { type: String, enum: ['3 Star', '4 Star', '5 Star', ''], default: '' },
     coverImage: { type: String, required: true },
     galleryImages: [{ type: String }],
     location: { type: String, required: true, default: 'Ujjain, Madhya Pradesh' },

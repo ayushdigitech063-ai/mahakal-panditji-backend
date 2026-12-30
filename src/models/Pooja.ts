@@ -11,6 +11,7 @@ export interface IPooja extends Document {
   image: string;
   description: string;
   benefits: string[];
+  benefitsHindi?: string[];
   procedure: string[];
   duration: string;
   samagri: string[];
@@ -36,6 +37,7 @@ const poojaSchema = new Schema<IPooja>(
     image: { type: String, required: true },
     description: { type: String, required: true, trim: true },
     benefits: [{ type: String }],
+    benefitsHindi: [{ type: String }],
     procedure: [{ type: String }],
     duration: { type: String, required: true },
     samagri: [{ type: String }],

@@ -43,6 +43,7 @@ export const poojaSchema = z.object({
   image: z.string().min(1, 'Image is required'),
   description: z.string().min(10, 'Description must be at least 10 characters'),
   benefits: z.array(z.string()),
+  benefitsHindi: z.array(z.string()).optional(),
   procedure: z.array(z.string()),
   duration: z.string().min(2, 'Duration is required'),
   samagri: z.array(z.string()),
